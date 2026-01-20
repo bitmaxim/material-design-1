@@ -1,42 +1,40 @@
-correct_dependency_ids: {YNR5FD7RNYQB6MHO: YNR5FD7RNYQB6MHO}
-dependencies:
-- version: {dev: false}
-  dep_id: YNR5FD7RNYQB6MHO
-services:
-- source: /runtime/services/tables.yml
-  client_config: {}
-  server_config: {}
-- source: /runtime/services/anvil/users.yml
-  client_config: {allow_signup: false, enable_automatically: true, use_email: true,
-    confirm_email: true}
-  server_config: {user_table: users}
-package_name: Material_Design_1
 allow_embedding: false
-name: Clone of Material Design 1
-runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox,
-  server_spec: null}
-startup_form: Form1
+correct_dependency_ids: {YNR5FD7RNYQB6MHO: YNR5FD7RNYQB6MHO}
 db_schema:
   users:
-    title: Users
     client: none
-    server: full
     columns:
-    - name: email
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: email
       type: string
-    - name: enabled
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: enabled
       type: bool
-    - name: last_login
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: last_login
       type: datetime
-    - name: password_hash
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: password_hash
       type: string
-    - name: n_password_failures
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: n_password_failures
       type: number
-    - name: confirmed_email
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: confirmed_email
       type: bool
+    server: full
+    title: Users
+dependencies:
+- dep_id: YNR5FD7RNYQB6MHO
+  version: {dev: false}
+name: Clone of Material Design 1
+package_name: Material_Design_1
+runtime_options: {client_version: '3', server_spec: null, server_version: python3-sandbox, version: 2}
+services:
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/tables.yml
+- client_config: {allow_signup: false, confirm_email: true, enable_automatically: true, use_email: true}
+  server_config: {user_table: users}
+  source: /runtime/services/anvil/users.yml
+startup_form: Form1
